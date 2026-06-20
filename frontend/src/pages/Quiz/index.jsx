@@ -1,27 +1,78 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
 import QuizScreen1 from './QuizScreen1';
+import QuizStep from './QuizStep';
+import Loading from './Loading';
+import { STEPS } from './quizConfig';
+
+const INTRO_STEP = 0;
+const LOADING_STEP = STEPS.length + 1;
 
 export default function Quiz() {
-  const [step, setStep] = useState(1);
   const navigate = useNavigate();
+  const [step, setStep] = useState(INTRO_STEP);
+  const [answers, setAnswers] = useState({
+    age: '',
+    skin_type: null,
+    concerns: [],
+    budget: null,
+    allergens: [],
+    values: [],
+    experience: null,
+    conditions: [],
+  });
 
-  const goNext = () => setStep((s) => s + 1);
-
-  const goBack = () => {
-    if (step === 1) {
-      navigate('/');
-    } else {
-      setStep((s) => s - 1);
-    }
-  };
-
-  switch (step) {
-    case 1:
-      return <QuizScreen1 onNext={goNext} onBack={goBack} />;
-
-    default:
-      return <p>Следующий экран анкеты пока не готов</p>;
+  function setAnswer(stepId, value) {
+    setAnswers((prev) => ({ ...prev, [stepId]: value }));
   }
+
+  function goNext() {
+    if (step === INTRO_STEP) {
+      setStep(1);
+      return;
+    }
+    if (step >= STEPS.length) {
+      // last step done → loading
+      setStep(LOADING_STEP);
+      return;
+    }
+    setStep((s) => s + 1);
+  }
+
+  function goBack() {
+    if (step === INTRO_STEP) {
+      navigate('/');
+      return;
+    }
+    if (step === LOADING_STEP) return;
+    if (step === 1) {
+      setStep(INTRO_STEP);
+      return;
+    }
+    setStep((s) => s - 1);
+  }
+
+  // Intro
+  if (step === INTRO_STEP) {
+    return <QuizScreen1 onNext={goNext} onBack={goBack} />;
+  }
+
+  // Loading + API call
+  if (step === LOADING_STEP) {
+    return <Loading answers={answers} />;
+  }
+
+  // Quiz steps 1..STEPS.length (index in STEPS is step - 1)
+  const currentStep = STEPS[step - 1];
+  if (!currentStep) return null;
+
+  return (
+    <QuizStep
+      step={currentStep}
+      answer={answers[currentStep.id]}
+      onChange={(value) => setAnswer(currentStep.id, value)}
+      onNext={goNext}
+      onBack={goBack}
+    />
+  );
 }

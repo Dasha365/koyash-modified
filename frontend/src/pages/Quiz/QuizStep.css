@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+/* ── Animations ─────────────────────────────────────── */
+@keyframes anketaFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes optionIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0% { transform: scale(1); } 45% { transform: scale(0.97); } 100% { transform: scale(1); }
+}
+@keyframes floaty {
+  0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); }
+}
+
+/* ── Viewport / 16:9 screen ─────────────────────────── */
+.anketaViewport {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.anketaScreen {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  min-width: 320px;
+  background: #ffffff;
+  color: #634938;
+  overflow: hidden;
+  isolation: isolate;
+  animation: anketaFade 0.4s ease both;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.anketaLogo {
+  position: absolute;
+  left: 5%;
+  top: 3%;
+  width: 11%;
+  height: auto;
+  z-index: 4;
+}
+
+.anketaStepLabel {
+  position: absolute;
+  right: 5%;
+  top: 6.5%;
+  font-size: clamp(11px, 1.15vw, 17px);
+  font-weight: 500;
+  color: #9e7d68;
+  z-index: 4;
+}
+
+.anketaProgressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15.5%;
+  height: 0.7%;
+  background: #f5e7d5;
+  z-index: 3;
+}
+.anketaProgressFill {
+  height: 100%;
+  background: #E9A563;
+  transition: width 0.45s ease;
+}
+
+/* ── Illustration (bleeds off edge) ─────────────────── */
+.anketaScene {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 78%;
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+  animation: anketaFade 0.6s ease 0.1s both;
+}
+.anketaScene.right { right: -2%; }
+.anketaScene.left  { left: -2%; }
+
+/* ── Content column ─────────────────────────────────── */
+.anketaContent {
+  position: absolute;
+  top: 19%;
+  bottom: 16%;
+  width: 56%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+}
+.anketaContent.contentLeft  { left: 5%; }
+.anketaContent.contentRight { right: 5%; align-items: flex-start; }
+
+/* ── Note pill ──────────────────────────────────────── */
+.anketaNotePill {
+  display: inline-block;
+  align-self: flex-start;
+  background: #EFD9BC;
+  border-radius: 10px;
+  padding: clamp(6px, 1vw, 12px) clamp(12px, 1.6vw, 22px);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(11px, 1.3vw, 19px);
+  color: #6b4e3d;
+  line-height: 1.3;
+  animation: anketaFade 0.4s ease 0.05s both;
+}
+.anketaNotePillLabel {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── Narrative paragraph ────────────────────────────── */
+.anketaNarrative {
+  margin: clamp(10px, 1.6vw, 22px) 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(11px, 1.18vw, 18px);
+  line-height: 1.5;
+  color: #6b4e3d;
+  max-width: 95%;
+  animation: anketaFade 0.45s ease 0.1s both;
+}
+
+/* ── Question heading ───────────────────────────────── */
+.anketaHeading {
+  margin: clamp(12px, 2vw, 28px) 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(20px, 2.9vw, 44px);
+  line-height: 1.15;
+  color: #634938;
+  animation: anketaFade 0.45s ease 0.15s both;
+}
+.anketaSubHeading {
+  margin: 4px 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(11px, 1.15vw, 17px);
+  color: #9e7d68;
+  animation: anketaFade 0.45s ease 0.18s both;
+}
+
+/* ── Options (radio list) ───────────────────────────── */
+.anketaOptions {
+  margin-top: clamp(10px, 1.6vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vw, 13px);
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.anketaOption {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(13px, 1.45vw, 22px);
+  color: #6b4e3d;
+  line-height: 1.25;
+  opacity: 0;
+  animation: optionIn 0.3s ease forwards;
+  transition: color 0.15s ease, transform 0.12s ease;
+}
+.anketaOption:nth-child(1) { animation-delay: 0.2s; }
+.anketaOption:nth-child(2) { animation-delay: 0.26s; }
+.anketaOption:nth-child(3) { animation-delay: 0.32s; }
+.anketaOption:nth-child(4) { animation-delay: 0.38s; }
+.anketaOption:nth-child(5) { animation-delay: 0.44s; }
+.anketaOption:nth-child(6) { animation-delay: 0.50s; }
+.anketaOption:nth-child(7) { animation-delay: 0.56s; }
+
+.anketaOption:hover { color: #634938; transform: translateX(3px); }
+
+.anketaRadio {
+  flex-shrink: 0;
+  width: clamp(14px, 1.4vw, 22px);
+  height: clamp(14px, 1.4vw, 22px);
+  border-radius: 50%;
+  border: 2px solid #d8b78c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease;
+}
+.anketaOption:hover .anketaRadio { border-color: #E9A563; }
+
+.anketaOption.selected .anketaRadio { border-color: #E9A563; }
+.anketaOption.selected .anketaRadio::after {
+  content: '';
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  background: #E9A563;
+  animation: pulse 0.25s ease;
+}
+.anketaOption.selected { color: #634938; font-weight: 500; }
+
+/* ── Input (age) ────────────────────────────────────── */
+.anketaInput {
+  margin-top: clamp(10px, 1.6vw, 22px);
+  align-self: flex-start;
+  width: min(360px, 70%);
+  padding: clamp(8px, 1vw, 14px) clamp(12px, 1.4vw, 20px);
+  background: #FDF3E9;
+  border: 1.5px solid #E4C99A;
+  border-radius: 10px;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(13px, 1.3vw, 18px);
+  color: #634938;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.anketaInput:focus { border-color: #E9A563; }
+.anketaInput::placeholder { color: #c4a88a; }
+
+/* ── Tip screen ─────────────────────────────────────── */
+.anketaTipTitle {
+  margin: clamp(12px, 2vw, 28px) 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(20px, 2.9vw, 44px);
+  color: #634938;
+  animation: anketaFade 0.45s ease 0.15s both;
+}
+.anketaTipBody {
+  margin: clamp(10px, 1.4vw, 18px) 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(12px, 1.25vw, 19px);
+  line-height: 1.55;
+  color: #6b4e3d;
+  max-width: 95%;
+  animation: anketaFade 0.45s ease 0.2s both;
+}
+.anketaTipHighlight {
+  margin-top: clamp(12px, 1.6vw, 22px);
+  display: inline-block;
+  align-self: flex-start;
+  background: #EFD9BC;
+  border-radius: 10px;
+  padding: clamp(7px, 1vw, 13px) clamp(12px, 1.6vw, 22px);
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(11px, 1.15vw, 17px);
+  color: #7a5540;
+  line-height: 1.4;
+  animation: anketaFade 0.45s ease 0.25s both;
+}
+
+/* ── Nav buttons ────────────────────────────────────── */
+.anketaBtn {
+  position: absolute;
+  bottom: 5.5%;
+  border: none;
+  border-radius: 12px;
+  background: #E9A563;
+  color: #ffffff;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 1.5vw, 22px);
+  cursor: pointer;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease;
+  height: 9%;
+}
+.anketaBtn:hover { background: #e09547; transform: translateY(-2px); }
+.anketaBtn:disabled { background: #eccfa6; cursor: not-allowed; transform: none; }
+
+.anketaBtnBack { left: 5%; width: 13%; }
+.anketaBtnNext { left: 26%; width: 22%; }
+
+/* ── Narrow screens: allow vertical scroll, stack ───── */
+@media (max-aspect-ratio: 13 / 10) {
+  .anketaViewport { align-items: flex-start; overflow: auto; }
+  .anketaScreen {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    aspect-ratio: auto;
+    padding-bottom: 90px;
+  }
+  .anketaLogo { width: 90px; }
+  .anketaStepLabel { top: 22px; font-size: 14px; }
+  .anketaProgressTrack { top: 70px; height: 4px; }
+  .anketaScene {
+    position: static;
+    transform: none;
+    display: block;
+    height: auto;
+    width: 200px;
+    margin: 12px auto 0;
+    animation: floaty 5s ease-in-out infinite;
+  }
+  .anketaContent {
+    position: static;
+    width: auto;
+    margin: 90px 22px 0;
+  }
+  .anketaContent.contentLeft, .anketaContent.contentRight { left: auto; right: auto; }
+  .anketaOptions { overflow: visible; }
+  .anketaBtn {
+    position: static;
+    height: 48px;
+    margin-top: 20px;
+  }
+  .anketaBtnBack, .anketaBtnNext { width: auto; padding: 0 26px; }
+  .anketaNav {
+    display: flex;
+    gap: 12px;
+    margin: 20px 22px 0;
+  }
+  .anketaBtnNext { flex: 1; }
+}
