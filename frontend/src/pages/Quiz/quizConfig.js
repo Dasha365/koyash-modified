@@ -17,6 +17,7 @@ import sceneProblems from '../../assets/quiz/scene-problems.png';
 export const STEPS = [
   {
     id: 'age',
+    disabled: true, // экран скрыт — убери эту строку, чтобы вернуть его
     type: 'input',
     questionStep: 1,
     note: 'Солнечный луч скользит по чашке с чаем.',
@@ -29,6 +30,7 @@ export const STEPS = [
   },
   {
     id: 'skin_type',
+    disabled: true, // экран скрыт — убери эту строку, чтобы вернуть его
     type: 'single',
     questionStep: 2,
     note: 'Солнце подсвечивает маленькое зеркало на столе.',
@@ -151,6 +153,7 @@ export const STEPS = [
   },
   {
     id: 'experience',
+    disabled: true, // экран скрыт — убери эту строку, чтобы вернуть его
     type: 'single',
     questionStep: 7,
     note: 'Солнечные лучи падают на полку с аккуратно расставленными баночками.',
@@ -167,6 +170,7 @@ export const STEPS = [
   },
   {
     id: 'conditions',
+    disabled: true, // экран скрыт — убери эту строку, чтобы вернуть его
     type: 'multi',
     questionStep: 8,
     note: 'Солнце становится мягче и внимательнее, будто прикрывает свет.',
@@ -184,7 +188,12 @@ export const STEPS = [
   },
 ];
 
-export const TOTAL_QUESTION_STEPS = 8;
+// Only the screens that aren't disabled are actually shown. The progress bar
+// and step counting derive from this list, so hiding a screen (disabled: true)
+// never breaks numbering or navigation.
+export const ALL_STEPS = STEPS;
+export const ACTIVE_STEPS = STEPS.filter((s) => !s.disabled);
+export const TOTAL_QUESTION_STEPS = ACTIVE_STEPS.filter((s) => s.questionStep).length;
 
 export function buildRequest(answers) {
   const concerns = (answers.concerns || []).filter(Boolean);
