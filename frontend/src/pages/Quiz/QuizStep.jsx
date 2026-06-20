@@ -122,7 +122,7 @@ export default function QuizStep({ step, answer, progressPct, onChange, onNext, 
                     className={`aOption${isSelected(opt.value) ? ' selected' : ''}`}
                     onClick={() => handleOptionClick(opt.value)}
                   >
-                    <span className="aRadio" />
+                    <span className={step.type === 'multi' ? 'aCheck' : 'aRadio'} />
                     {opt.label}
                   </button>
                 ))}

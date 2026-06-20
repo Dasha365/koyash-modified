@@ -61,6 +61,16 @@
 .aOption:hover .aRadio { border-color: #E9A563; }
 .aOption.selected .aRadio { border-color: #E9A563; }
 .aOption.selected .aRadio::after { content: ''; width: 56%; height: 56%; border-radius: 50%; background: #E9A563; animation: pulse 0.25s ease; }
+
+/* square checkbox for multi-select */
+.aCheck {
+  flex-shrink: 0; width: 19px; height: 19px; border-radius: 4px; border: 2px solid #d8b78c;
+  display: inline-flex; align-items: center; justify-content: center; transition: border-color 0.15s ease, background 0.15s ease;
+}
+.aOption:hover .aCheck { border-color: #E9A563; }
+.aOption.selected .aCheck { border-color: #E9A563; background: #E9A563; animation: pulse 0.25s ease; }
+.aOption.selected .aCheck::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+
 .aOption.selected { color: #634938; font-weight: 500; }
 
 /* ── Input ──────────────────────────────────────────── */
@@ -81,7 +91,7 @@
   animation: anketaFade 0.45s ease 0.2s both;
 }
 .aTipHi {
-  display: inline-block; background: #f8e1c0; border-radius: 10px; padding: 11px 22px;
+  display: inline-block; background: #fff3e3; border: 2px solid #E9A563; border-radius: 10px; padding: 10px 22px;
   font-family: 'Manrope', Arial, sans-serif; font-size: 18px; color: #7a5540; line-height: 1.35;
   animation: anketaFade 0.45s ease 0.25s both;
 }
