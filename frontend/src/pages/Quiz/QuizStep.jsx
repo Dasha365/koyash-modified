@@ -80,7 +80,7 @@ export default function QuizStep({ step, answer, progressPct, onChange, onNext, 
             <h2 className="aTipTitle aPos" style={{ left: cx, top: f.titleY, width: cw }}>{step.title}</h2>
             <p className="aTipBody aPos" style={{ left: cx, top: f.bodyY, width: cw }}>{step.body}</p>
             {step.highlight && (
-              <div className="aPos" style={{ left: cx, top: f.hiY, width: pillW }}>
+              <div className="aPos" style={{ left: cx, top: f.hiY, width: cw }}>
                 <span className="aTipHi">{step.highlight}</span>
               </div>
             )}

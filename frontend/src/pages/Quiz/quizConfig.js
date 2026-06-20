@@ -75,7 +75,7 @@ export const STEPS = [
       { label: 'Ничего конкретного — просто хочу базовый уход', value: null },
     ],
     scene: sceneIssues,
-    fig: { scene: { x: 686, y: 81, w: 557, h: 557 }, content: { x: 71, w: 585 }, headY: 348, optsY: 408 },
+    fig: { scene: { x: 686, y: 140, w: 557, h: 557 }, content: { x: 71, w: 585 }, headY: 348, optsY: 408 },
   },
   {
     id: 'budget',

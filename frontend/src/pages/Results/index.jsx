@@ -73,7 +73,7 @@ function ProductCard({ product: p, justification: j }) {
         <p className="rCardCategory">{category(j)}</p>
         {j.key_actives && j.key_actives.length > 0 && (
           <div className="rCardChips">
-            {j.key_actives.map((a) => <span key={a} className="rChip">✦ {a}</span>)}
+            {j.key_actives.map((a) => <span key={a} className="rChip">{a}</span>)}
           </div>
         )}
         {j.summary_ru && <p className="rCardWhy">{j.summary_ru}</p>}
