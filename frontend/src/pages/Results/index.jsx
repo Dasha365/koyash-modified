@@ -3,15 +3,25 @@ import './Results.css';
 import logo from '../../assets/quiz/logo.png';
 import sceneLoading from '../../assets/quiz/scene-loading.png';
 
-const STEP_EMOJI = {
-  cleanse: '🧴',
-  tone: '💧',
-  serum: '✨',
-  moisturize: '🌸',
-  spf: '☀️',
-  exfoliant: '🌿',
-  mask: '🫧',
+import bagCleanser from '../../assets/results/bag-cleanser.png';
+import bagToner from '../../assets/results/bag-toner.png';
+import bagSerum from '../../assets/results/bag-serum.png';
+import bagCream from '../../assets/results/bag-cream.png';
+import bagSpf from '../../assets/results/bag-spf.png';
+import bagNightCream from '../../assets/results/bag-night-cream.png';
+import bagNotFound from '../../assets/results/bag-not-found.png.png';
+
+// routine_step → watercolour bag illustration
+const STEP_IMG = {
+  cleanse: bagCleanser,
+  tone: bagToner,
+  serum: bagSerum,
+  moisturize: bagCream,
+  spf: bagSpf,
+  mask: bagNightCream,
+  exfoliant: bagSerum,
 };
+const bagFor = (p) => (p.image_url ? p.image_url : STEP_IMG[p.routine_step] || bagNotFound);
 
 const fmt = (n) => Number(n).toLocaleString('ru-RU');
 const category = (j) => (j.what_it_does || []).join(' + ');
@@ -19,30 +29,23 @@ const category = (j) => (j.what_it_does || []).join(' + ');
 function NoResults({ onRetake }) {
   return (
     <div className="noResultsPage">
-      <header className="noResultsHeader">
-        <img className="noResultsLogo" src={logo} alt="Koyash" />
-        <div className="noResultsBar" />
+      <header className="nrHeader">
+        <img className="nrLogo" src={logo} alt="Koyash" />
+        <div className="nrBar" />
       </header>
-
-      <img className="noResultsScene" src={sceneLoading} alt="" aria-hidden="true" />
-
-      <div className="noResultsContent">
-        <span className="noResultsNotePill">
+      <img className="nrScene" src={sceneLoading} alt="" aria-hidden="true" />
+      <div className="nrContent">
+        <span className="nrNote">
           Я всё проверила, солнышко. Но точного совпадения пока не нашлось.
         </span>
-        <h1 className="noResultsTitle">Ничего идеального не нашлось ♡</h1>
-        <p className="noResultsText">
-          По твоим ответам среди уходовой косметики не нашлось средств,
-          которые подошли бы без компромиссов. Можно немного смягчить фильтры
-          и попробовать снова.
+        <h1 className="nrTitle">Ничего идеального не нашлось ♡</h1>
+        <p className="nrText">
+          По твоим ответам среди уходовой косметики не нашлось средств, которые
+          подошли бы без компромиссов. Можно немного смягчить фильтры и попробовать снова.
         </p>
-        <div className="noResultsActions">
-          <button className="btnPrimary" type="button" onClick={onRetake}>
-            Пройти заново
-          </button>
-          <Link to="/" className="btnGhost">
-            Выйти
-          </Link>
+        <div className="nrActions">
+          <button className="rBtnPrimary" type="button" onClick={onRetake}>Пройти заново</button>
+          <Link to="/" className="rBtnGhost">Выйти</Link>
         </div>
       </div>
     </div>
@@ -53,7 +56,6 @@ export default function Results() {
   const location = useLocation();
   const navigate = useNavigate();
   const { results, error } = location.state || {};
-
   const handleRetake = () => navigate('/quiz');
 
   if (error || !results || results.noResults || !results.bag || results.bag.length === 0) {
@@ -67,100 +69,72 @@ export default function Results() {
 
   return (
     <div className="resultsPage">
-      <header className="resultsHeader">
-        <img className="resultsLogo" src={logo} alt="Koyash" />
-        <div className="resultsHeaderBar" />
-      </header>
+      <div className="rWrap">
+        <header className="rHeader">
+          <img className="rLogo" src={logo} alt="Koyash" />
+          <div className="rTrack"><div className="rFill" /></div>
+        </header>
 
-      <div className="resultsIntro">
-        <span className="resultsNotePill">
+        <span className="rNote">
           Солнце кладёт перед тобой аккуратный листок с подборкой.
         </span>
-        <p className="resultsNarrative">
+        <p className="rNarrative">
           — Вот, солнышко. Это твоя косметичка. Я подобрала каждое средство под
           тебя — и сейчас объясню почему.
         </p>
-        <h1 className="resultsTitle">
-          Вот твоя косметичка <span className="heart">♡</span>
+        <h1 className="rTitle">
+          Вот твоя косметичка<span className="heart">♡</span>
         </h1>
-      </div>
 
-      <div className="resultsBody">
-        {/* Featured first product */}
-        <div className="featured">
-          <div className="featuredImageCard">
-            {fp.image_url ? (
-              <img className="featuredImage" src={fp.image_url} alt="" />
-            ) : (
-              <span className="featuredImagePh">
-                {STEP_EMOJI[fp.routine_step] || '🧴'}
-              </span>
-            )}
+        {/* Featured */}
+        <div className="rFeatured">
+          <div className="rFeatImageCard">
+            <img className="rFeatImage" src={bagFor(fp)} alt="" />
           </div>
-
-          <div className="featuredRight">
-            <div className="featuredHeaderBar">
-              <div className="featuredHeaderInfo">
-                <p className="featuredRole">{fj.role}</p>
-                <h2 className="featuredName">{fp.name}</h2>
-                <p className="featuredCategory">{category(fj)}</p>
+          <div className="rFeatRight">
+            <div className="rFeatBar">
+              <div className="rFeatBarInfo">
+                <p className="rFeatRole">{fj.role}</p>
+                <h2 className="rFeatName">{fp.name}</h2>
+                <p className="rFeatCategory">{category(fj)}</p>
               </div>
-              <span className="featuredPrice">{fmt(fp.price_rub)} ₽</span>
+              <span className="rFeatPrice">{fmt(fp.price_rub)} ₽</span>
             </div>
-
-            <div className="featuredBody">
-              {fj.key_actives && fj.key_actives.length > 0 && (
-                <div className="featuredActives">
-                  {fj.key_actives.map((a) => (
-                    <span key={a} className="activeChip">✦ {a}</span>
-                  ))}
-                </div>
-              )}
-              {fj.summary_ru && <p className="featuredWhy">{fj.summary_ru}</p>}
-              <p className="featuredFreq">{fp.frequency} · {fp.brand}</p>
-            </div>
+            {fj.key_actives && fj.key_actives.length > 0 && (
+              <div className="rFeatChips">
+                {fj.key_actives.map((a) => <span key={a} className="rChip">✦ {a}</span>)}
+              </div>
+            )}
+            {fj.summary_ru && <p className="rFeatWhy">{fj.summary_ru}</p>}
+            <p className="rFeatFreq">{fp.frequency} · {fp.brand}</p>
           </div>
         </div>
 
-        {/* Remaining products grid */}
+        {/* Grid */}
         {rest.length > 0 && (
-          <div className="resultsGrid">
+          <div className="rGrid">
             {rest.map(({ product: p, justification: j }) => (
-              <div key={p.id} className="productCard">
-                <div className="productImageBox">
-                  {p.image_url ? (
-                    <img className="productImage" src={p.image_url} alt="" />
-                  ) : (
-                    <span className="productImagePh">
-                      {STEP_EMOJI[p.routine_step] || '🧴'}
-                    </span>
-                  )}
-                </div>
-                <div className="productInfo">
-                  <p className="productRole">{j.role}</p>
-                  <h3 className="productName">{p.name}</h3>
-                  <p className="productCategory">{category(j)}</p>
-                  {j.summary_ru && <p className="productWhy">{j.summary_ru}</p>}
-                  <p className="productPrice">{fmt(p.price_rub)} ₽</p>
+              <div key={p.id} className="rCard">
+                <div className="rCardImg"><img src={bagFor(p)} alt="" /></div>
+                <div className="rCardInfo">
+                  <p className="rCardRole">{j.role}</p>
+                  <h3 className="rCardName">{p.name}</h3>
+                  <p className="rCardCategory">{category(j)}</p>
+                  {j.summary_ru && <p className="rCardWhy">{j.summary_ru}</p>}
+                  <p className="rCardPrice">{fmt(p.price_rub)} ₽</p>
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        <div className="resultsTotal">
-          Сумма: <span className="sum">{fmt(meta.total_price_rub)} ₽</span>
-        </div>
-        <p className="resultsTotalNote">стоимость полного набора ухода на 2–3 месяца</p>
-        {meta.note && <p className="resultsNote">{meta.note}</p>}
+        <div className="rTotal">Сумма: <span className="sum">{fmt(meta.total_price_rub)} ₽</span></div>
+        <p className="rTotalNote">стоимость полного набора ухода на 2–3 месяца</p>
+        {meta.note && <p className="rMetaNote">{meta.note}</p>}
 
-        <div className="resultsActions">
-          <button className="btnPrimary" type="button" onClick={handleRetake}>
-            Пройти заново
-          </button>
-          <Link to="/" className="btnGhost">
-            На главную
-          </Link>
+        <div className="rActions">
+          <button className="rBtnPrimary" type="button" onClick={handleRetake}>Пройти заново</button>
+          <Link to="/" className="rBtnGhost">На главную</Link>
         </div>
       </div>
     </div>

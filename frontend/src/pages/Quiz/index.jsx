@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import QuizScreen1 from './QuizScreen1';
 import QuizStep from './QuizStep';
 import Loading from './Loading';
-import { STEPS } from './quizConfig';
+import { STEPS, TOTAL_QUESTION_STEPS } from './quizConfig';
 
 const INTRO_STEP = 0;
 const LOADING_STEP = STEPS.length + 1;
@@ -66,10 +66,15 @@ export default function Quiz() {
   const currentStep = STEPS[step - 1];
   if (!currentStep) return null;
 
+  // Progress = how many question-steps reached so far (tips carry the last value)
+  const questionsReached = STEPS.slice(0, step).filter((s) => s.questionStep).length;
+  const progressPct = (questionsReached / TOTAL_QUESTION_STEPS) * 100;
+
   return (
     <QuizStep
       step={currentStep}
       answer={answers[currentStep.id]}
+      progressPct={progressPct}
       onChange={(value) => setAnswer(currentStep.id, value)}
       onNext={goNext}
       onBack={goBack}

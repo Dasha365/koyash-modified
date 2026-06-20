@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Loading.css';
+import Stage from './Stage';
 import logo from '../../assets/quiz/logo.png';
 import sceneLoading from '../../assets/quiz/scene-loading.png';
 import { buildRequest } from './quizConfig';
@@ -18,18 +19,16 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 export default function Loading({ answers }) {
   const navigate = useNavigate();
   const [visibleCount, setVisibleCount] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(8);
 
   useEffect(() => {
-    // Animate steps appearing one by one
     LOADING_STEPS.forEach((_, i) => {
       setTimeout(() => {
         setVisibleCount(i + 1);
-        setProgress(Math.round(((i + 1) / LOADING_STEPS.length) * 80));
-      }, i * 700);
+        setProgress(Math.round(((i + 1) / LOADING_STEPS.length) * 80) + 8);
+      }, i * 650);
     });
 
-    // Fetch recommendations
     const request = buildRequest(answers);
     fetch(`${API_URL}/recommend`, {
       method: 'POST',
@@ -40,10 +39,7 @@ export default function Loading({ answers }) {
         if (!res.ok) {
           if (res.status === 422) {
             return res.json().then((data) => {
-              const code = data?.detail?.error?.code;
-              if (code === 'NO_PRODUCTS_AVAILABLE') {
-                return { noResults: true };
-              }
+              if (data?.detail?.error?.code === 'NO_PRODUCTS_AVAILABLE') return { noResults: true };
               throw new Error('API error');
             });
           }
@@ -53,41 +49,36 @@ export default function Loading({ answers }) {
       })
       .then((data) => {
         setProgress(100);
-        setTimeout(() => {
-          navigate('/results', { state: { results: data, answers } });
-        }, 600);
+        setTimeout(() => navigate('/results', { state: { results: data, answers } }), 550);
       })
-      .catch(() => {
-        navigate('/results', { state: { error: true, answers } });
-      });
+      .catch(() => navigate('/results', { state: { error: true, answers } }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="loadingPage">
-      <header className="loadingHeader">
-        <img className="loadingLogo" src={logo} alt="Koyash" />
-      </header>
+    <Stage>
+      <div className="loadRoot">
+        <img className="lLogo" src={logo} alt="Koyash" />
+        <div className="lTrack"><div className="lFill" style={{ width: `${progress}%` }} /></div>
 
-      <div className="loadingBody">
-        <img className="loadingScene" src={sceneLoading} alt="" aria-hidden="true" />
+        <img className="lScene" src={sceneLoading} alt="" aria-hidden="true" />
 
-        <h1 className="loadingTitle">Подбираю уход именно для тебя...</h1>
+        <span className="lNote">Солнце собирает твои ответы и наполняет косметичку.</span>
+        <h1 className="lTitle">Подбираю уход именно для тебя...</h1>
 
-        <ul className="loadingSteps">
+        <ul className="lSteps">
           {LOADING_STEPS.map((text, i) => (
             <li
               key={i}
-              className={`loadingStep${i < visibleCount ? ' visible' : ''}${i < visibleCount - 1 ? ' done' : ''}`}
+              className={`lStep${i < visibleCount ? ' visible' : ''}${i < visibleCount - 1 ? ' done' : ''}`}
             >
               — {text}
             </li>
           ))}
         </ul>
 
-        <div className="loadingBarWrap">
-          <div className="loadingBarFill" style={{ width: `${progress}%` }} />
-        </div>
+        <div className="lBarTrack"><div className="lBarFill" style={{ width: `${progress}%` }} /></div>
+        <span className="lPercent">{progress}%</span>
       </div>
-    </div>
+    </Stage>
   );
 }
