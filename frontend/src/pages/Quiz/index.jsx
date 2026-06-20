@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import QuizScreen1 from './QuizScreen1';
 import QuizStep from './QuizStep';
 import Loading from './Loading';
 import { STEPS, TOTAL_QUESTION_STEPS } from './quizConfig';
+import sceneLoading from '../../assets/quiz/scene-loading.png';
 
 const INTRO_STEP = 0;
 const LOADING_STEP = STEPS.length + 1;
@@ -21,6 +22,17 @@ export default function Quiz() {
     experience: null,
     conditions: [],
   });
+
+  // Warm the browser cache with every illustration up front so navigating
+  // between steps swaps the image instantly instead of fetching it late.
+  useEffect(() => {
+    [...STEPS.map((s) => s.scene), sceneLoading].forEach((src) => {
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
+  }, []);
 
   function setAnswer(stepId, value) {
     setAnswers((prev) => ({ ...prev, [stepId]: value }));

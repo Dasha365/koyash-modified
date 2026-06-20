@@ -64,6 +64,7 @@ export default function QuizStep({ step, answer, progressPct, onChange, onNext, 
 
         {step.scene && (
           <img
+            key={step.id}
             className="aScene"
             src={step.scene}
             alt=""
