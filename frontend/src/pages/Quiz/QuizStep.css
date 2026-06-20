@@ -1,80 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
-/* ── Animations ─────────────────────────────────────── */
 @keyframes anketaFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes optionIn  { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: translateY(0); } }
 @keyframes pulse     { 0% { transform: scale(1);} 45% { transform: scale(0.97);} 100% { transform: scale(1);} }
 
 .anketaRoot { animation: anketaFade 0.4s ease both; }
 
-/* All coordinates below are in px on the 1280×750 Figma stage. */
+/* generic absolutely-positioned element on the 1280×750 stage */
+.aPos { position: absolute; margin: 0; z-index: 3; }
 
 /* ── Header ──────────────────────────────────────────── */
-.aLogo  { position: absolute; left: 50px; top: 8px; width: 175px; height: auto; z-index: 5; }
+.aLogo  { position: absolute; left: 50px; top: -11px; width: 175px; height: auto; z-index: 5; }
 .aTrack { position: absolute; left: 0; top: 122px; width: 1280px; height: 3px; background: #f1e2cf; z-index: 3; }
 .aFill  { height: 100%; background: #E9A563; transition: width 0.45s ease; }
 
 /* ── Illustration ────────────────────────────────────── */
 .aScene { position: absolute; z-index: 1; pointer-events: none; object-fit: contain; animation: anketaFade 0.6s ease 0.1s both; }
-.aScene.right { left: 630px; top: 128px; width: 596px; height: 513px; }
-.aScene.left  { left: 52px;  top: 167px; width: 492px; height: 515px; }
-
-/* ── Content column ──────────────────────────────────── */
-.aCol { position: absolute; z-index: 3; display: flex; flex-direction: column; }
-.aCol.colLeft  { left: 56px; top: 162px; width: 660px; }
-.aCol.colRight { left: 627px; top: 175px; width: 560px; }
 
 /* ── Note pill ──────────────────────────────────────── */
 .aNote {
-  align-self: flex-start;
-  background: #EFD9BC;
-  border-radius: 10px;
-  padding: 11px 22px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.25;
-  color: #6b4e3d;
+  display: inline-block; background: #f8e1c0; border-radius: 10px; padding: 10px 24px;
+  font-family: 'Playfair Display', Georgia, serif; font-size: 20px; line-height: 1.25; color: #6b4e3d;
   animation: anketaFade 0.4s ease 0.05s both;
 }
-.aNoteLabel { font-style: normal; font-weight: 500; }
 
 /* ── Narrative ──────────────────────────────────────── */
 .aNarrative {
-  margin: 22px 0 0;
-  font-family: 'Manrope', Arial, sans-serif;
-  font-size: 19px;
-  line-height: 1.45;
-  color: #6b4e3d;
+  font-family: 'Manrope', Arial, sans-serif; font-size: 18px; line-height: 1.4; color: #6b4e3d;
   animation: anketaFade 0.45s ease 0.1s both;
 }
 
 /* ── Heading ────────────────────────────────────────── */
 .aHeading {
-  margin: 26px 0 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 600;
-  font-size: 40px;
-  line-height: 1.1;
-  color: #634938;
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #634938;
   animation: anketaFade 0.45s ease 0.15s both;
 }
 .aSub {
-  margin: 8px 0 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 17px;
-  color: #9e7d68;
+  font-family: 'Manrope', Arial, sans-serif; font-size: 16px; color: #9e7d68;
   animation: anketaFade 0.45s ease 0.18s both;
 }
 
 /* ── Options ────────────────────────────────────────── */
-.aOptions { margin-top: 22px; display: flex; flex-direction: column; gap: 11px; }
+.aOptions { display: flex; flex-direction: column; }
 .aOption {
   display: flex; align-items: center; gap: 14px;
   background: none; border: none; padding: 0; cursor: pointer; text-align: left;
-  font-family: 'Manrope', Arial, sans-serif;
-  font-size: 20px; color: #6b4e3d; line-height: 1.2;
+  font-family: 'Manrope', Arial, sans-serif; font-size: 20px; color: #6b4e3d; line-height: 1.2;
   opacity: 0; animation: optionIn 0.3s ease forwards;
   transition: color 0.15s ease, transform 0.12s ease;
 }
@@ -84,40 +55,33 @@
 .aOption:nth-child(7){animation-delay:.56s}
 .aOption:hover { color: #634938; transform: translateX(3px); }
 .aRadio {
-  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
-  border: 2px solid #d8b78c; display: inline-flex; align-items: center; justify-content: center;
-  transition: border-color 0.15s ease;
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #d8b78c;
+  display: inline-flex; align-items: center; justify-content: center; transition: border-color 0.15s ease;
 }
 .aOption:hover .aRadio { border-color: #E9A563; }
 .aOption.selected .aRadio { border-color: #E9A563; }
-.aOption.selected .aRadio::after {
-  content: ''; width: 56%; height: 56%; border-radius: 50%; background: #E9A563; animation: pulse 0.25s ease;
-}
+.aOption.selected .aRadio::after { content: ''; width: 56%; height: 56%; border-radius: 50%; background: #E9A563; animation: pulse 0.25s ease; }
 .aOption.selected { color: #634938; font-weight: 500; }
 
 /* ── Input ──────────────────────────────────────────── */
 .aInput {
-  margin-top: 22px; align-self: flex-start; width: 380px;
-  padding: 13px 20px; background: #FDF3E9; border: 1.5px solid #E4C99A; border-radius: 10px;
-  font-family: 'Manrope', Arial, sans-serif; font-size: 19px; color: #634938; outline: none;
-  transition: border-color 0.15s ease;
+  width: 380px; padding: 13px 20px; background: #FDF3E9; border: 1.5px solid #E4C99A; border-radius: 10px;
+  font-family: 'Manrope', Arial, sans-serif; font-size: 19px; color: #634938; outline: none; transition: border-color 0.15s ease;
 }
 .aInput:focus { border-color: #E9A563; }
 .aInput::placeholder { color: #c4a88a; }
 
 /* ── Tip ────────────────────────────────────────────── */
 .aTipTitle {
-  margin: 24px 0 0; display: flex; align-items: center; gap: 12px;
   font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 32px; color: #634938;
   animation: anketaFade 0.45s ease 0.15s both;
 }
-.aTipHeart { font-size: 30px; color: #E9A563; }
 .aTipBody {
-  margin: 22px 0 0; font-family: 'Manrope', Arial, sans-serif; font-size: 19px; line-height: 1.5; color: #6b4e3d;
+  font-family: 'Manrope', Arial, sans-serif; font-size: 19px; line-height: 1.5; color: #6b4e3d;
   animation: anketaFade 0.45s ease 0.2s both;
 }
 .aTipHi {
-  margin-top: 26px; align-self: flex-start; background: #EFD9BC; border-radius: 10px; padding: 11px 22px;
+  display: inline-block; background: #f8e1c0; border-radius: 10px; padding: 11px 22px;
   font-family: 'Manrope', Arial, sans-serif; font-size: 18px; color: #7a5540; line-height: 1.35;
   animation: anketaFade 0.45s ease 0.25s both;
 }
